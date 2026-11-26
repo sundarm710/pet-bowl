@@ -21,3 +21,4 @@ kafka-up: ; docker compose up -d --wait kafka
 kafka-down: ; docker compose stop kafka
 kafka-logs: ; docker compose logs --tail 50 kafka
 serve-queue: ; uv run uvicorn petbowl.ingest.queue_app:app_from_env --factory --host 127.0.0.1 --port $(PORT) --workers $(WORKERS)
+consume: ; uv run python -m petbowl.ingest.consumer
